@@ -49,6 +49,16 @@ One JSON document per run conforming to `schema/result.schema.json`: manifest + 
 5. All manifests, results, and attestations are published together; disagreements are published too.
 6. *(proposed, `decisions/0001`)* On a calibration track the reference run is the **promoted** submission: reproduced per 2–3 **and** better than the incumbent by more than the track's promotion bar, which equals the tolerance band. The instances a node runs are drawn from `seed = SHA-256(h_fixtures || h_submission || salt_round)`, so the submitter commits before the draw and every node runs the same draw (`testbed/tracks/README.md`).
 
+**Evidence for M-18**
+
+- **Verification or replay of preserved evidence.** Rechecking a stored result or its attestation adds no new execution, independent node or region.
+- **Fresh execution.** A node runs the pinned implementation on the stated inputs and takes new measurements. This can include replaying stored inputs (M-07). Check that the manifest and attested result link the run to those inputs and measurements. A new run ID, timestamp or signature alone is insufficient.
+- **Independent reproduction.** For each measurement, check that fresh runs on separately operated nodes match the required digests and fixtures (step 2). Compare each node's median with the declared reference (step 3). Distinct node IDs alone establish neither separate operation nor distinct regions.
+
+Only confirmed independent reproductions count towards M-18. The reference run cannot count as its own reproduction. For a given reference and measurement, repeated runs or submissions from one node still represent one node. Several nodes can share a region. G3 requires reproduction within tolerance on at least k independent nodes across at least two regions.
+
+If evidence needed for a comparison is missing, that comparison remains unconfirmed. Missing evidence alone establishes neither agreement nor disagreement. Publish disagreements as in step 5.
+
 ## 6. Non-goals of the harness
 
 - It does not judge. It measures and attests.
