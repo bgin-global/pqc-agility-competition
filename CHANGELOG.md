@@ -14,6 +14,7 @@ All notable changes to this repository are recorded here. The format follows [Ke
 - Metric open question 6 carries the on-spend / at-rest / on-setup taxonomy with its source; S-05 and C-05 carry the September 2026 evidence (state-reuse key recovery; lattice zkVM and client-side proving).
 - `outreach/`: launch drafts and the record of what was posted on 2026-09-11.
 - `docs/CONFIDENTIALITY.md`: the public rule for what is held and how it is released.
+- `decisions/0003-phase-a-seating.md` (proposed): an interim rule for seating the Phase A evaluation committee under the draft composition and process of `GOVERNANCE.md`; `COMMITTEE.md` gains a table of the seats and how many are filled.
 
 ### Changed
 - 2026-09-13: `main` ruleset — required approving reviews 1 → 0, code-owner review and last-push approval off while a single convener is seated; PR-only, signatures, DCO, linear history and the three checks unchanged; squash merges disallowed in the ruleset and the repository settings. Restore the approval posture when the second convener is seated.
